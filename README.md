@@ -6,8 +6,9 @@ A vision-based industrial Poka-Yoke prototype that combines YOLO object detectio
 **Status: Work in progress — offline prototype, not a deployed industrial interlock.**
 
 ## Process Demonstration
-
+![Packaging Control Demonstration](demo/demo.gif)
 Uploading demo (1).mp4…
+
 https://github.com/user-attachments/assets/28327520-6e92-42fb-84b9-379a273b4622
 ## Problem
 
