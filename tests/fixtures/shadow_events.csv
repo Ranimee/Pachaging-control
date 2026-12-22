@@ -1,0 +1,36 @@
+frame,bag_id,event,ksk_id,expected_label,seated,observed_label,expected_decision,expected_scan_enabled,note
+4200,bag_1,bag_arrived,,,,,cycle_started,0,First recorded bag
+4260,bag_1,scan,ksk_1,,,,scan_blocked,0,Early scan while bag is open
+4320,bag_1,pack_ready,,,,,scan_enabled,1,Simulated readiness based on the folded bag
+4321,bag_1,scan,ksk_1,,,,scan_accepted,0,Simulated valid scanner event
+4322,bag_1,print_job,ksk_1,label_1,,,print_job_recorded,0,Expected label comes from the simulated print job
+4336,bag_1,scan,ksk_1,,,,scan_blocked,0,Duplicate scan
+4380,bag_1,label_observed,,,0,label_1,blocked_label_unconfirmed,0,Paper is still being handled
+4420,bag_1,label_observed,,,1,label_2,blocked_label_mismatch,0,Simulated wrong barcode in the pocket
+4434,bag_1,label_observed,,,1,label_1,label_verified,0,Simulated matching barcode on the seated label
+4460,bag_1,station_clear,,,,,blocked_sequence,0,Clear signal before confirmed removal
+4500,bag_1,bag_removed,,,,,removal_recorded,0,Recorded view of the cleared bag area
+4500,bag_1,bag_removed,,,,,removal_already_recorded,0,Duplicate removal signal
+4500,bag_1,station_clear,,,,,cycle_complete,0,Complete after removal and clear evidence
+9000,bag_2,bag_arrived,,,,,cycle_started,0,Second recorded bag
+9187,bag_2,scan,ksk_2,,,,scan_blocked,0,V4 sees an empty pocket while bag is still open
+9390,bag_2,pack_ready,,,,,scan_enabled,1,Simulated readiness cue
+9391,bag_2,readiness_lost,,,,,scan_disabled,0,Simulated loss of the readiness cue
+9392,bag_2,scan,ksk_2,,,,scan_blocked,0,Permission has expired after readiness was lost
+9399,bag_2,pack_ready,,,,,scan_enabled,1,Simulated readiness returns
+9400,bag_3,scan,ksk_3,,,,blocked_bag_mismatch,1,Scan for a different bag cannot consume permission
+9400,bag_2,scan,ksk_2,,,,scan_accepted,0,Simulated valid scanner event
+9401,bag_2,print_job,ksk_3,label_3,,,blocked_print_job,0,Print job belongs to a different KSK
+9405,bag_2,print_job,ksk_2,label_2,,,print_job_recorded,0,Correct expected label
+9444,bag_2,label_observed,,,0,label_2,blocked_label_unconfirmed,0,V4 reports seated while the label is still outside
+9560,bag_2,label_observed,,,1,label_2,label_verified,0,Simulated matching barcode on seated label
+9570,bag_2,scan,ksk_2,,,,scan_blocked,0,Scanner stays blocked until completion
+9599,bag_2,bag_removed,,,,,removal_recorded,0,Bag leaves the workstation
+9600,bag_2,station_clear,,,,,cycle_complete,0,Next cycle may begin
+,bag_3,bag_arrived,,,,,cycle_started,0,Synthetic early removal case
+,bag_3,pack_ready,,,,,scan_enabled,1,Simulated ready bag
+,bag_3,scan,ksk_3,,,,scan_accepted,0,Simulated valid scanner event
+,bag_3,print_job,ksk_3,label_3,,,print_job_recorded,0,Simulated print job
+,bag_3,bag_removed,,,,,held_early_removal,0,Bag removed without label verification
+,bag_3,station_clear,,,,,blocked_sequence,0,A clear bench does not complete an unverified bag
+,bag_4,bag_arrived,,,,,blocked_active_cycle,0,The unfinished cycle is still on hold

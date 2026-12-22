@@ -1,0 +1,27 @@
+{
+  "test": {
+    "KSK": 188,
+    "inner_sleeve": 860,
+    "outer_bag": 380,
+    "pocket_empty": 83
+  },
+  "train": {
+    "KSK": 1500,
+    "inner_sleeve": 5700,
+    "outer_bag": 4858,
+    "pocket_empty": 822,
+    "pocket_with_label": 801
+  },
+  "val": {
+    "KSK": 188,
+    "inner_sleeve": 640,
+    "outer_bag": 300,
+    "pocket_empty": 136,
+    "pocket_with_label": 33
+  },
+  "pink_holdout": {
+    "outer_bag": 300,
+    "pocket_empty": 97,
+    "pocket_with_label": 192
+  }
+}

@@ -1,0 +1,35 @@
+frame,bag_id,event,scan_event_id,scan_type,barcode,ksk_id,expected_label,harness_inside,seated,observed_label,expected_decision,expected_scan_enabled,note
+3050,cycle_1,bag_arrived,,,,,,,,,cycle_started,0,Begin tracking the active package cycle
+3051,cycle_1,scan,1-early,harness,ksk_1,,,,,,scan_blocked,0,
+3768,cycle_1,pack_ready,,,,,,,,,scan_enabled,1,Simulated inner-sleeve completion
+3769,cycle_1,scan,1-first,harness,ksk_1,,,,,,scan_1_accepted,0,
+3770,cycle_1,scan,1-preprint,label,label_1,,,,,,scan_blocked,0,
+4007,cycle_1,print_job,,,,ksk_1,label_1,,,,print_job_recorded,1,
+4066,cycle_1,scan,1-wrong-label,label,other_label,,,,,,scan_blocked_unexpected_barcode,1,
+4067,cycle_1,scan,1-label,label,label_1,,,,,,scan_2_accepted,1,
+4068,cycle_1,scan,1-first,harness,ksk_1,,,,,,scan_blocked_duplicate,1,
+4126,cycle_1,scan,1-wrong-harness,harness,other_ksk,,,,,,scan_blocked_unexpected_barcode,1,
+4127,cycle_1,scan,1-confirm,harness,ksk_1,,,,,,scan_3_accepted,0,
+4128,cycle_1,scan,1-fourth,harness,ksk_1,,,,,,scan_blocked,0,
+4351,cycle_1,label_observed,,,,,,1,0,label_1,blocked_label_unconfirmed,0,
+4434,cycle_1,label_observed,,,,,,0,1,label_1,blocked_harness_unconfirmed,0,
+4435,cycle_1,label_observed,,,,,,1,1,label_1,label_verified,0,Simulated final visual and barcode verification
+4500,cycle_1,bag_removed,,,,,,,,,removal_recorded,0,
+4500,cycle_1,station_clear,,,,,,,,,cycle_complete,0,
+8373,cycle_2,bag_arrived,,,,,,,,,cycle_started,0,Begin tracking the active package cycle
+8374,cycle_2,scan,2-early,harness,ksk_2,,,,,,scan_blocked,0,
+8792,cycle_2,pack_ready,,,,,,,,,scan_enabled,1,Simulated inner-sleeve completion
+8793,cycle_2,scan,2-first,harness,ksk_2,,,,,,scan_1_accepted,0,
+8794,cycle_2,scan,2-preprint,label,label_2,,,,,,scan_blocked,0,
+8852,cycle_2,print_job,,,,ksk_2,label_2,,,,print_job_recorded,1,
+8910,cycle_2,scan,2-wrong-label,label,other_label,,,,,,scan_blocked_unexpected_barcode,1,
+8911,cycle_2,scan,2-label,label,label_2,,,,,,scan_2_accepted,1,
+8912,cycle_2,scan,2-first,harness,ksk_2,,,,,,scan_blocked_duplicate,1,
+8970,cycle_2,scan,2-wrong-harness,harness,other_ksk,,,,,,scan_blocked_unexpected_barcode,1,
+8971,cycle_2,scan,2-confirm,harness,ksk_2,,,,,,scan_3_accepted,0,
+8972,cycle_2,scan,2-fourth,harness,ksk_2,,,,,,scan_blocked,0,
+9444,cycle_2,label_observed,,,,,,1,0,label_2,blocked_label_unconfirmed,0,
+9560,cycle_2,label_observed,,,,,,0,1,label_2,blocked_harness_unconfirmed,0,
+9561,cycle_2,label_observed,,,,,,1,1,label_2,label_verified,0,Simulated final visual and barcode verification
+9600,cycle_2,bag_removed,,,,,,,,,removal_recorded,0,
+9600,cycle_2,station_clear,,,,,,,,,cycle_complete,0,

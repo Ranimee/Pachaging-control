@@ -1,0 +1,8 @@
+# Full detector training and evaluation environment.
+# Install a compatible PyTorch build first; see README.md.
+ultralytics==8.4.217
+tensorboard>=2.20
+PyYAML>=6
+numpy
+opencv-python
+matplotlib

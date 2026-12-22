@@ -1,0 +1,56 @@
+scenario,frame,event,scan_id,kind,barcode,job_harness,expected_decision,source,note
+real,3700,check,,,,,ready_for_harness_scan,check,Harness visible so scan 1 is allowed
+real,3740,scan,c1-a,harness,KSK-1,,accepted_scan_1_print_requested,video 02:05.1,Scanner light on the harness tag
+real,3940,print,,,LBL-1,KSK-1,label_printed_verify_enabled,video 02:11.8,Label leaves the printer
+real,4080,scan,c1-b,label,LBL-1,,accepted_scan_2,video 02:16.4,Scanner light on the printed label
+real,4110,scan,c1-c,harness,KSK-1,,accepted_scan_3_scanner_locked,video 02:17.4,Scanner aimed at the harness tag
+real,4520,check,,,,,wait_for_harness,check,Cycle 1 complete after the bag left and the bench stayed empty
+real,8550,scan,c2-a,harness,KSK-2,,accepted_scan_1_print_requested,video 04:45.9,Scanner aimed at the harness tag
+real,8745,print,,,LBL-2,KSK-2,label_printed_verify_enabled,video 04:52.4,Label leaves the printer
+real,8920,scan,c2-b,label,LBL-2,,accepted_scan_2,video 04:58.3,Scanner at the printed label
+real,8972,scan,c2-c,harness,KSK-2,,accepted_scan_3_scanner_locked,video 05:00.0,Scanner aimed at the harness
+real,9627,check,,,,,wait_for_harness,check,Cycle 2 complete before the video ends
+misuse,3740,scan,c1-a,harness,KSK-1,,accepted_scan_1_print_requested,video 02:05.1,
+misuse,3800,scan,m1,harness,KSK-1,,rejected_scanner_locked,simulated,Scan the harness again to get a second label
+misuse,3940,print,,,LBL-1,KSK-1,label_printed_verify_enabled,video 02:11.8,
+misuse,4000,scan,m2,label,LBL-X,,rejected_wrong_barcode,simulated,Wrong label
+misuse,4080,scan,c1-b,label,LBL-1,,accepted_scan_2,video 02:16.4,
+misuse,4085,scan,c1-b,label,LBL-1,,ignored_duplicate_event,simulated,Same scanner event delivered twice
+misuse,4095,scan,m3,harness,KSK-9,,rejected_wrong_barcode,simulated,A different harness
+misuse,4110,scan,c1-c,harness,KSK-1,,accepted_scan_3_scanner_locked,video 02:17.4,
+misuse,4130,scan,m4,harness,KSK-1,,rejected_scanner_locked,simulated,Fourth scan
+misuse,4350,scan,m5,label,LBL-1,,rejected_scanner_locked,simulated,Scan during label insertion
+misuse,4470,scan,m6,harness,KSK-2,,rejected_scanner_locked,simulated,Next harness while the bag is leaving and the bench is not yet clear
+misuse,8550,scan,c2-a,harness,KSK-2,,accepted_scan_1_print_requested,video 04:45.9,
+misuse,8600,scan,m7,harness,KSK-2,,rejected_scanner_locked,simulated,Scan again while the label prints
+misuse,8745,print,,,LBL-2,KSK-2,label_printed_verify_enabled,video 04:52.4,
+misuse,8900,scan,m8,label,LBL-1,,rejected_wrong_barcode,simulated,Old label from cycle 1
+misuse,8920,scan,c2-b,label,LBL-2,,accepted_scan_2,video 04:58.3,
+misuse,8972,scan,c2-c,harness,KSK-2,,accepted_scan_3_scanner_locked,video 05:00.0,
+misuse,9000,scan,m9,label,LBL-2,,rejected_scanner_locked,simulated,Fourth scan
+misuse,9627,check,,,,,wait_for_harness,check,
+early_scan,1500,scan,e1,harness,KSK-1,,accepted_scan_1_print_requested,simulated,Scan at 00:50 while a sleeve is still open. The current classes cannot block it.
+early_scan,3600,supervisor,,resume,,,rejected_resume_print_missing,simulated,The print never arrived and the controller held at the timeout
+early_scan,3610,supervisor,,abort,,,supervisor_aborted_label_voided,simulated,
+early_scan,3740,scan,c1-a,harness,KSK-1,,accepted_scan_1_print_requested,video 02:05.1,
+early_scan,3940,print,,,LBL-1,KSK-1,label_printed_verify_enabled,video 02:11.8,
+early_scan,4080,scan,c1-b,label,LBL-1,,accepted_scan_2,video 02:16.4,
+early_scan,4110,scan,c1-c,harness,KSK-1,,accepted_scan_3_scanner_locked,video 02:17.4,
+early_scan,4520,check,,,,,wait_for_harness,check,
+label_never_seated,3740,scan,c1-a,harness,KSK-1,,accepted_scan_1_print_requested,video 02:05.1,
+label_never_seated,3940,print,,,LBL-1,KSK-1,label_printed_verify_enabled,video 02:11.8,
+label_never_seated,4080,scan,c1-b,label,LBL-1,,accepted_scan_2,video 02:16.4,
+label_never_seated,4110,scan,c1-c,harness,KSK-1,,accepted_scan_3_scanner_locked,video 02:17.4,
+label_never_seated,4520,check,,,,,hold,check,The detector output is hidden so the bag leaves without a seated label
+label_never_seated,8550,scan,c2-a,harness,KSK-2,,rejected_scanner_locked,video 04:45.9,No new label while cycle 1 is on hold
+label_never_seated,9627,check,,,,,hold,check,
+bag_removed_early,3740,scan,c1-a,harness,KSK-1,,accepted_scan_1_print_requested,video 02:05.1,
+bag_removed_early,3940,print,,,LBL-1,KSK-1,label_printed_verify_enabled,video 02:11.8,Scans 2 and 3 never happen
+bag_removed_early,4520,check,,,,,hold,check,Bag left before the label and harness were matched
+bag_removed_early,4600,cancel,,,,,cancel_already_on_hold,simulated,
+bag_removed_early,4610,supervisor,,abort,,,supervisor_aborted_label_voided,simulated,
+bag_removed_early,8550,scan,c2-a,harness,KSK-2,,accepted_scan_1_print_requested,video 04:45.9,
+bag_removed_early,8745,print,,,LBL-2,KSK-2,label_printed_verify_enabled,video 04:52.4,
+bag_removed_early,8920,scan,c2-b,label,LBL-2,,accepted_scan_2,video 04:58.3,
+bag_removed_early,8972,scan,c2-c,harness,KSK-2,,accepted_scan_3_scanner_locked,video 05:00.0,
+bag_removed_early,9627,check,,,,,wait_for_harness,check,

@@ -1,0 +1,62 @@
+{
+  "recordings": [
+    {
+      "archive": "data/exports/ranim_detection_image-baglabel3.zip",
+      "name": "recording_04",
+      "val": [
+        [
+          827,
+          1151
+        ]
+      ],
+      "test": [],
+      "image_count": 995,
+      "without_annotations": 0,
+      "withheld_pocket_annotations": 0,
+      "withheld_empty_pocket_annotations": 0,
+      "split_images": {
+        "train": 695,
+        "val": 300,
+        "test": 0
+      }
+    }
+  ],
+  "splits": {
+    "train": {
+      "images": 7621,
+      "objects": {
+        "KSK": 1500,
+        "packaging_material": 10558,
+        "pocket_empty": 822,
+        "pocket_with_label": 801
+      }
+    },
+    "val": {
+      "images": 808,
+      "objects": {
+        "KSK": 188,
+        "packaging_material": 940,
+        "pocket_empty": 136,
+        "pocket_with_label": 33
+      }
+    },
+    "test": {
+      "images": 808,
+      "objects": {
+        "KSK": 188,
+        "packaging_material": 1240,
+        "pocket_empty": 83,
+        "pocket_with_label": 0
+      }
+    }
+  },
+  "pink_holdout": {
+    "images": 300,
+    "objects": {
+      "KSK": 0,
+      "packaging_material": 300,
+      "pocket_empty": 97,
+      "pocket_with_label": 192
+    }
+  }
+}

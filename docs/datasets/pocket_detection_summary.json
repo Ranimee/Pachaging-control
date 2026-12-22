@@ -1,0 +1,107 @@
+{
+  "recordings": [
+    {
+      "archive": "data/exports/ranim_detection_images take4 .zip",
+      "name": "recording_01",
+      "val": [
+        [
+          6079,
+          6675
+        ],
+        [
+          12184,
+          12779
+        ],
+        [
+          20333,
+          20520
+        ]
+      ],
+      "test": [
+        [
+          8415,
+          8990
+        ],
+        [
+          15333,
+          15610
+        ],
+        [
+          21083,
+          21270
+        ]
+      ],
+      "uncertain_label_frames": [
+        [
+          12655,
+          12695
+        ],
+        [
+          12729,
+          12732
+        ]
+      ],
+      "image_count": 7655,
+      "without_annotations": 4,
+      "withheld_pocket_annotations": 45,
+      "split_images": {
+        "train": 6035,
+        "val": 808,
+        "test": 808
+      }
+    },
+    {
+      "archive": "data/exports/ranim_detection_images take4 baglabel.zip",
+      "name": "recording_02",
+      "val": [],
+      "test": [],
+      "uncertain_label_frames": [
+        [
+          225,
+          248
+        ],
+        [
+          455,
+          489
+        ]
+      ],
+      "image_count": 428,
+      "without_annotations": 0,
+      "withheld_pocket_annotations": 59,
+      "split_images": {
+        "train": 428,
+        "val": 0,
+        "test": 0
+      }
+    }
+  ],
+  "splits": {
+    "train": {
+      "images": 6463,
+      "objects": {
+        "KSK": 1500,
+        "packaging_material": 9400,
+        "pocket_empty": 351,
+        "pocket_with_label": 254
+      }
+    },
+    "val": {
+      "images": 808,
+      "objects": {
+        "KSK": 188,
+        "packaging_material": 940,
+        "pocket_empty": 136,
+        "pocket_with_label": 33
+      }
+    },
+    "test": {
+      "images": 808,
+      "objects": {
+        "KSK": 188,
+        "packaging_material": 1240,
+        "pocket_empty": 83,
+        "pocket_with_label": 0
+      }
+    }
+  }
+}
