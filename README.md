@@ -8,11 +8,7 @@ A vision-based industrial Poka-Yoke prototype that combines YOLO object detectio
 
 ![Packaging Control Demonstration](demo/packaging.gif)
 
-Run the same checks yourself:
 
-```bash
-python demo/run_demo.py
-```
 
 ## Problem
 
@@ -109,80 +105,6 @@ Validation results for the selected pocket checkpoint (epoch 16, confidence 0.25
 
 Reported test mAP50: **98.3%**; mAP50–95: **76.9%**. The test split contains no seated-label examples, so that class is not independently evaluated by those test scores.
 
-**Failure example:** V3 matched only 14 of 136 empty-pocket annotations at the stated confidence. The recorded replay also admits an early scan before sleeves are finished. These are important gaps in the current design, even when overall mAP is high.
-
-The project documentation reports a 5-minute-22-second video replay of two packaging cycles and five simulated scenarios. The included 14-step synthetic demo was independently run successfully against the supplied controller. Original weights, videos, and per-frame predictions are not distributed, so historical training metrics and full video replay cannot be independently reproduced from this repository alone.
-
-## How to run
-
-### Quick start (no model or hardware required)
-
-Python 3.10 or later is sufficient for the synthetic controller demo:
-
-```bash
-python demo/run_demo.py
-```
-
-The console shows OPEN / LOCKED decisions, state transitions, rejection of mismatched barcodes and a hold after premature removal. Run from the repository root.
-
-### Detector development and historical replay
-
-The full training pipeline was developed in a 64-bit Python 3.11 environment with PyTorch and an NVIDIA GPU. Install the appropriate PyTorch build for your system from [pytorch.org](https://pytorch.org/get-started/locally/) before installing the remaining dependencies.
-
-```bash
-pip install -r requirements.txt
-```
-
-Configure your own authorized data, weights and paths in `config.py` and `experiments/`. The historical scripts expect private datasets in `data/` and checkpoints/evaluation reports in `runs/`. Once supplied:
-
-```bash
-python train.py
-python tools/evaluate.py
-python test.py
-python shadow_test.py
-python -m unittest discover tests
-```
-
-For video inference set `TEST_VIDEO`; for live detection set `LIVE_SOURCE`. The replay script requires matching per-frame predictions and recorded event timings; overlay rendering also needs FFmpeg. Some dataset-cache and monitoring routines are Linux-specific. This training repository is not a drop-in 32-bit Windows/ONNX application.
-
-## Repository structure
-
-```text
-config.py               Shared settings
-data_loader.py          CVAT dataset preparation
-train.py                YOLO training
-test.py                 Detection / video review
-evidence.py             Temporal evidence
-package_controller.py   Main state machine
-equipment.py            Recorded equipment interface
-shadow_test.py          Offline replay
-sequence_controller.py  Legacy controller
-metrics.py              Evaluation metrics
-reporting.py            Training logs and checkpoints
-experiments/            Model configurations
-tools/                  Evaluation and dataset utilities
-tests/                  Tests and simulated event fixtures
-docs/                   Design and experimental documentation
-demo/                   Runnable synthetic demo and animation
-```
-
-The existing module layout is deliberately preserved to avoid breaking imports and experiment paths.
-
-## Development status and limitations
-
-- [x] CVAT annotation and custom YOLO OBB training
-- [x] Detector evaluation and recorded video review pipeline
-- [x] State machine and offline equipment-event replay
-- [x] Hardware-free synthetic demonstration
-- [ ] Validate ready-to-scan evidence across different products and colors
-- [ ] Prevent stale label evidence from carrying across phases
-- [ ] Integrate and evaluate the latest five-class detector in the controller
-- [ ] Implement rework and fault-recovery rules
-- [ ] Connect physical barcode scanner and printer interfaces
-- [ ] Validate cycle-level false authorizations, missed authorizations and latency
-- [ ] Industrial pilot with existing manual verification retained
-
-The current system does not guarantee physical identity continuity, actual bag closure or scanner blocking. The goal is to evaluate integration without modifying the existing production management software. Any production changes or removal of manual checks require separate approval and validation.
 
 ## My role
 
