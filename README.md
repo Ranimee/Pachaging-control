@@ -4,11 +4,12 @@ A vision-based industrial Poka-Yoke prototype that combines YOLO object detectio
 
 **Status: Work in progress — offline prototype, not a deployed industrial interlock.**
 
-## Demo
-
-![Synthetic replay of scanner authorization, a rejected scan, barcode verification and a premature-removal hold](demo/controller_demo.gif)
-
-This animation was generated from the actual controller's output using synthetic barcode events and synthetic camera evidence. It does not contain factory footage, and no physical scanner or printer is being controlled.
+### Object Detection
+![Object Detection](demo/detection.png)
+![Object Detection](demo/detection2.png)
+![Object Detection](demo/detection3.png)
+![Object Detection](demo/detection4.png)
+![Object Detection](demo/detection5.png)
 
 Run the same checks yourself:
 
