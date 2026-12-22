@@ -1,3 +1,13 @@
+
+
+Uploading demo (1).mp4…
+
+
+
+https://github.com/user-attachments/assets/28327520-6e92-42fb-84b9-379a273b4622
+
+
+
 # KSK Packaging Control & Traceability
 
 A vision-based industrial Poka-Yoke prototype that combines YOLO object detection and a finite-state machine to manage packaging-related barcode scan authorization.
