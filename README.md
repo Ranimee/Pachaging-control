@@ -1,13 +1,4 @@
 
-
-Uploading demo (1).mp4…
-
-
-
-https://github.com/user-attachments/assets/28327520-6e92-42fb-84b9-379a273b4622
-
-
-
 # KSK Packaging Control & Traceability
 
 A vision-based industrial Poka-Yoke prototype that combines YOLO object detection and a finite-state machine to manage packaging-related barcode scan authorization.
@@ -16,10 +7,8 @@ A vision-based industrial Poka-Yoke prototype that combines YOLO object detectio
 
 ## Process Demonstration
 
-![Packaging Control Demonstration](demo/packaging.gif)
-
-
-
+Uploading demo (1).mp4…
+https://github.com/user-attachments/assets/28327520-6e92-42fb-84b9-379a273b4622
 ## Problem
 
 Operators can register wiring harnesses (KSKs) as packaged before completing the physical work. Premature or multiple scans may generate labels that accumulate separately from their products, increasing the risk of a bag label being placed on the wrong harness. An additional manual check is used to contain this risk.
