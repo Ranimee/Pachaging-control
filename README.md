@@ -4,12 +4,9 @@ A vision-based industrial Poka-Yoke prototype that combines YOLO object detectio
 
 **Status: Work in progress — offline prototype, not a deployed industrial interlock.**
 
-### Object Detection
-![Object Detection](demo/detection.png)
-![Object Detection](demo/detection2.png)
-![Object Detection](demo/detection3.png)
-![Object Detection](demo/detection4.png)
-![Object Detection](demo/detection5.png)
+## Process Demonstration
+
+![Packaging Control Demonstration](demo/packaging.gif)
 
 Run the same checks yourself:
 
